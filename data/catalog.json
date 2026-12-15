@@ -1,0 +1,750 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "title": "Electronics"
+    },
+    {
+      "id": 2,
+      "title": "Ladies Wears"
+    },
+    {
+      "id": 3,
+      "title": "Mens Wear"
+    },
+    {
+      "id": 4,
+      "title": "Kids Wear"
+    },
+    {
+      "id": 5,
+      "title": "Furnitures"
+    },
+    {
+      "id": 6,
+      "title": "Home Appliances"
+    },
+    {
+      "id": 7,
+      "title": "Electronics Gadgets"
+    }
+  ],
+  "brands": [
+    {
+      "id": 1,
+      "title": "HP"
+    },
+    {
+      "id": 2,
+      "title": "Samsung"
+    },
+    {
+      "id": 3,
+      "title": "Apple"
+    },
+    {
+      "id": 4,
+      "title": "motorolla"
+    },
+    {
+      "id": 5,
+      "title": "LG"
+    },
+    {
+      "id": 6,
+      "title": "Cloth Brand"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "cat": 1,
+      "brand": 2,
+      "title": "Samsung galaxy s7 edge",
+      "price": 5000,
+      "desc": "Samsung galaxy s7 edge",
+      "image": "product_images/product07.png",
+      "keywords": "samsung mobile electronics"
+    },
+    {
+      "id": 2,
+      "cat": 1,
+      "brand": 3,
+      "title": "iPhone 5s",
+      "price": 25000,
+      "desc": "iphone 5s",
+      "image": "product_images/http___pluspng.com_img-png_iphone-hd-png-iphone-apple-png-file-550.png",
+      "keywords": "mobile iphone apple"
+    },
+    {
+      "id": 3,
+      "cat": 1,
+      "brand": 3,
+      "title": "iPad air 2",
+      "price": 30000,
+      "desc": "ipad apple brand",
+      "image": "product_images/da4371ffa192a115f922b1c0dff88193.png",
+      "keywords": "apple ipad tablet"
+    },
+    {
+      "id": 4,
+      "cat": 1,
+      "brand": 3,
+      "title": "iPhone 6s",
+      "price": 32000,
+      "desc": "Apple iPhone",
+      "image": "product_images/http___pluspng.com_img-png_iphone-6s-png-iphone-6s-gold-64gb-1000.png",
+      "keywords": "iphone apple mobile"
+    },
+    {
+      "id": 5,
+      "cat": 1,
+      "brand": 2,
+      "title": "iPad 2",
+      "price": 10000,
+      "desc": "samsung ipad",
+      "image": "product_images/iPad-air.png",
+      "keywords": "ipad tablet samsung"
+    },
+    {
+      "id": 6,
+      "cat": 1,
+      "brand": 1,
+      "title": "samsung Laptop r series",
+      "price": 35000,
+      "desc": "samsung Black combination Laptop",
+      "image": "product_images/laptop_PNG5939.png",
+      "keywords": "samsung laptop"
+    },
+    {
+      "id": 7,
+      "cat": 1,
+      "brand": 1,
+      "title": "Laptop Pavillion",
+      "price": 50000,
+      "desc": "Laptop Hp Pavillion",
+      "image": "product_images/laptop_PNG5930.png",
+      "keywords": "Laptop Hp Pavillion"
+    },
+    {
+      "id": 8,
+      "cat": 1,
+      "brand": 4,
+      "title": "Sony",
+      "price": 40000,
+      "desc": "Sony Mobile",
+      "image": "product_images/530201353846AM_635_sony_xperia_z.png",
+      "keywords": "sony mobile"
+    },
+    {
+      "id": 9,
+      "cat": 1,
+      "brand": 3,
+      "title": "iPhone New",
+      "price": 12000,
+      "desc": "iphone",
+      "image": "product_images/iphone-hd-png-iphone-apple-png-file-550.png",
+      "keywords": "iphone apple mobile"
+    },
+    {
+      "id": 10,
+      "cat": 2,
+      "brand": 6,
+      "title": "Red Ladies dress",
+      "price": 1000,
+      "desc": "red dress for girls",
+      "image": "product_images/red dress.jpg",
+      "keywords": "red dress"
+    },
+    {
+      "id": 11,
+      "cat": 2,
+      "brand": 6,
+      "title": "Blue Heave dress",
+      "price": 1200,
+      "desc": "Blue dress",
+      "image": "product_images/images.jpg",
+      "keywords": "blue dress cloths"
+    },
+    {
+      "id": 12,
+      "cat": 2,
+      "brand": 6,
+      "title": "Ladies Casual Cloths",
+      "price": 1500,
+      "desc": "ladies casual summer two colors pleted",
+      "image": "product_images/7475-ladies-casual-dresses-summer-two-colors-pleated.jpg",
+      "keywords": "girl dress cloths casual"
+    },
+    {
+      "id": 13,
+      "cat": 2,
+      "brand": 6,
+      "title": "SpringAutumnDress",
+      "price": 1200,
+      "desc": "girls dress",
+      "image": "product_images/Spring-Autumn-Winter-Young-Ladies-Casual-Wool-Dress-Women-s-One-Piece-Dresse-Dating-Clothes-Medium.jpg_640x640.jpg",
+      "keywords": "girl dress"
+    },
+    {
+      "id": 14,
+      "cat": 2,
+      "brand": 6,
+      "title": "Casual Dress",
+      "price": 1400,
+      "desc": "girl dress",
+      "image": "product_images/download.jpg",
+      "keywords": "ladies cloths girl"
+    },
+    {
+      "id": 15,
+      "cat": 2,
+      "brand": 6,
+      "title": "Formal Look",
+      "price": 1500,
+      "desc": "girl dress",
+      "image": "product_images/shutterstock_203611819.jpg",
+      "keywords": "ladies wears dress girl"
+    },
+    {
+      "id": 16,
+      "cat": 3,
+      "brand": 6,
+      "title": "Sweter for men",
+      "price": 600,
+      "desc": "2012-Winter-Sweater-for-Men-for-better-outlook",
+      "image": "product_images/2012-Winter-Sweater-for-Men-for-better-outlook.jpg",
+      "keywords": "black sweter cloth winter"
+    },
+    {
+      "id": 17,
+      "cat": 3,
+      "brand": 6,
+      "title": "Gents formal",
+      "price": 1000,
+      "desc": "gents formal look",
+      "image": "product_images/gents-formal-250x250.jpg",
+      "keywords": "gents wear cloths"
+    },
+    {
+      "id": 19,
+      "cat": 3,
+      "brand": 6,
+      "title": "Formal Coat",
+      "price": 3000,
+      "desc": "Formal Coat",
+      "image": "product_images/images (1).jpg",
+      "keywords": "coat blazer gents"
+    },
+    {
+      "id": 20,
+      "cat": 3,
+      "brand": 6,
+      "title": "Mens Sweeter",
+      "price": 1600,
+      "desc": "Mens Sweeter",
+      "image": "product_images/Winter-fashion-men-burst-sweater.png",
+      "keywords": "sweeter gents"
+    },
+    {
+      "id": 21,
+      "cat": 3,
+      "brand": 6,
+      "title": "T shirt",
+      "price": 800,
+      "desc": "T shirt",
+      "image": "product_images/IN-Mens-Apparel-Voodoo-Tiles-09._V333872612_.jpg",
+      "keywords": "formal t shirt black"
+    },
+    {
+      "id": 22,
+      "cat": 4,
+      "brand": 6,
+      "title": "Yellow T shirt",
+      "price": 1300,
+      "desc": "yello t shirt with pant",
+      "image": "product_images/1.0x0.jpg",
+      "keywords": "kids yellow t shirt"
+    },
+    {
+      "id": 23,
+      "cat": 4,
+      "brand": 6,
+      "title": "Girls cloths",
+      "price": 1900,
+      "desc": "Girls cloths",
+      "image": "product_images/GirlsClothing_Widgets.jpg",
+      "keywords": "formal kids wear dress"
+    },
+    {
+      "id": 24,
+      "cat": 4,
+      "brand": 6,
+      "title": "Blue T shirt",
+      "price": 700,
+      "desc": "Blue T shirt",
+      "image": "product_images/images.jpg",
+      "keywords": "kids dress"
+    },
+    {
+      "id": 25,
+      "cat": 4,
+      "brand": 6,
+      "title": "Yellow girls dress",
+      "price": 750,
+      "desc": "Yellow girls dress",
+      "image": "product_images/images (3).jpg",
+      "keywords": "yellow kids dress"
+    },
+    {
+      "id": 27,
+      "cat": 4,
+      "brand": 6,
+      "title": "Formal look",
+      "price": 690,
+      "desc": "Formal look",
+      "image": "product_images/image28.jpg",
+      "keywords": "formal kids dress"
+    },
+    {
+      "id": 32,
+      "cat": 5,
+      "brand": 0,
+      "title": "Book Shelf",
+      "price": 2500,
+      "desc": "book shelf",
+      "image": "product_images/furniture-book-shelf-250x250.jpg",
+      "keywords": "book shelf furniture"
+    },
+    {
+      "id": 33,
+      "cat": 6,
+      "brand": 2,
+      "title": "Refrigerator",
+      "price": 35000,
+      "desc": "Refrigerator",
+      "image": "product_images/CT_WM_BTS-BTC-AppliancesHome_20150723.jpg",
+      "keywords": "refrigerator samsung"
+    },
+    {
+      "id": 34,
+      "cat": 6,
+      "brand": 4,
+      "title": "Emergency Light",
+      "price": 1000,
+      "desc": "Emergency Light",
+      "image": "product_images/emergency light.JPG",
+      "keywords": "emergency light"
+    },
+    {
+      "id": 35,
+      "cat": 6,
+      "brand": 0,
+      "title": "Vaccum Cleaner",
+      "price": 6000,
+      "desc": "Vaccum Cleaner",
+      "image": "product_images/images (2).jpg",
+      "keywords": "Vaccum Cleaner"
+    },
+    {
+      "id": 36,
+      "cat": 6,
+      "brand": 5,
+      "title": "Iron",
+      "price": 1500,
+      "desc": "Iron",
+      "image": "product_images/iron.JPG",
+      "keywords": "iron"
+    },
+    {
+      "id": 37,
+      "cat": 6,
+      "brand": 5,
+      "title": "LED TV",
+      "price": 20000,
+      "desc": "LED TV",
+      "image": "product_images/images (4).jpg",
+      "keywords": "led tv lg"
+    },
+    {
+      "id": 38,
+      "cat": 6,
+      "brand": 4,
+      "title": "Microwave Oven",
+      "price": 3500,
+      "desc": "Microwave Oven",
+      "image": "product_images/images.jpg",
+      "keywords": "Microwave Oven"
+    },
+    {
+      "id": 39,
+      "cat": 6,
+      "brand": 5,
+      "title": "Mixer Grinder",
+      "price": 2500,
+      "desc": "Mixer Grinder",
+      "image": "product_images/singer-mixer-grinder-mg-46-medium_4bfa018096c25dec7ba0af40662856ef.jpg",
+      "keywords": "Mixer Grinder"
+    },
+    {
+      "id": 40,
+      "cat": 2,
+      "brand": 6,
+      "title": "Formal girls dress",
+      "price": 3000,
+      "desc": "Formal girls dress",
+      "image": "product_images/girl-walking.jpg",
+      "keywords": "ladies"
+    },
+    {
+      "id": 45,
+      "cat": 1,
+      "brand": 2,
+      "title": "Samsung Galaxy Note 3",
+      "price": 10000,
+      "desc": "Samsung Galaxy Note 3",
+      "image": "product_images/samsung_galaxy_note3_note3neo.jpg",
+      "keywords": "samsung galaxy Note 3 neo"
+    },
+    {
+      "id": 46,
+      "cat": 1,
+      "brand": 2,
+      "title": "Samsung Galaxy Note 3",
+      "price": 10000,
+      "desc": "",
+      "image": "product_images/samsung_galaxy_note3_note3neo.jpg",
+      "keywords": "samsung galxaxy note 3 neo"
+    },
+    {
+      "id": 47,
+      "cat": 4,
+      "brand": 6,
+      "title": "Laptop",
+      "price": 650,
+      "desc": "Laptop",
+      "image": "product_images/product01.png",
+      "keywords": "Dell Laptop"
+    },
+    {
+      "id": 48,
+      "cat": 1,
+      "brand": 7,
+      "title": "Headphones",
+      "price": 250,
+      "desc": "Headphones",
+      "image": "product_images/product05.png",
+      "keywords": "Headphones Sony"
+    },
+    {
+      "id": 49,
+      "cat": 1,
+      "brand": 7,
+      "title": "Headphones",
+      "price": 250,
+      "desc": "Headphones",
+      "image": "product_images/product05.png",
+      "keywords": "Headphones Sony"
+    },
+    {
+      "id": 50,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 350,
+      "desc": "shirts",
+      "image": "product_images/pm1.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 51,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 270,
+      "desc": "shirts",
+      "image": "product_images/pm2.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 52,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 453,
+      "desc": "shirts",
+      "image": "product_images/pm3.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 53,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 220,
+      "desc": "shirts",
+      "image": "product_images/ms1.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 54,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 290,
+      "desc": "shirts",
+      "image": "product_images/ms2.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 55,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 259,
+      "desc": "shirts",
+      "image": "product_images/ms3.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 56,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 299,
+      "desc": "shirts",
+      "image": "product_images/pm7.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 57,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 260,
+      "desc": "shirts",
+      "image": "product_images/i3.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 58,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 350,
+      "desc": "shirts",
+      "image": "product_images/pm9.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 59,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 855,
+      "desc": "shirts",
+      "image": "product_images/a2.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 60,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 150,
+      "desc": "shirts",
+      "image": "product_images/pm11.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 61,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 215,
+      "desc": "shirts",
+      "image": "product_images/pm12.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 62,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys shirts",
+      "price": 299,
+      "desc": "shirts",
+      "image": "product_images/pm13.jpg",
+      "keywords": "suit boys shirts"
+    },
+    {
+      "id": 63,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys Jeans Pant",
+      "price": 550,
+      "desc": "Pants",
+      "image": "product_images/pt1.jpg",
+      "keywords": "boys Jeans Pant"
+    },
+    {
+      "id": 64,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys Jeans Pant",
+      "price": 460,
+      "desc": "pants",
+      "image": "product_images/pt2.jpg",
+      "keywords": "boys Jeans Pant"
+    },
+    {
+      "id": 65,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys Jeans Pant",
+      "price": 470,
+      "desc": "pants",
+      "image": "product_images/pt3.jpg",
+      "keywords": "boys Jeans Pant"
+    },
+    {
+      "id": 66,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys Jeans Pant",
+      "price": 480,
+      "desc": "pants",
+      "image": "product_images/pt4.jpg",
+      "keywords": "boys Jeans Pant"
+    },
+    {
+      "id": 67,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys Jeans Pant",
+      "price": 360,
+      "desc": "pants",
+      "image": "product_images/pt5.jpg",
+      "keywords": "boys Jeans Pant"
+    },
+    {
+      "id": 68,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys Jeans Pant",
+      "price": 550,
+      "desc": "pants",
+      "image": "product_images/pt6.jpg",
+      "keywords": "boys Jeans Pant"
+    },
+    {
+      "id": 69,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys Jeans Pant",
+      "price": 390,
+      "desc": "pants",
+      "image": "product_images/pt7.jpg",
+      "keywords": "boys Jeans Pant"
+    },
+    {
+      "id": 70,
+      "cat": 3,
+      "brand": 6,
+      "title": "boys Jeans Pant",
+      "price": 399,
+      "desc": "pants",
+      "image": "product_images/pt8.jpg",
+      "keywords": "boys Jeans Pant"
+    },
+    {
+      "id": 71,
+      "cat": 1,
+      "brand": 2,
+      "title": "Samsung galaxy s7",
+      "price": 5000,
+      "desc": "Samsung galaxy s7",
+      "image": "product_images/product07.png",
+      "keywords": "samsung mobile electronics"
+    },
+    {
+      "id": 72,
+      "cat": 7,
+      "brand": 2,
+      "title": "sony Headphones",
+      "price": 3500,
+      "desc": "sony Headphones",
+      "image": "product_images/product02.png",
+      "keywords": "sony Headphones electronics gadgets"
+    },
+    {
+      "id": 73,
+      "cat": 7,
+      "brand": 2,
+      "title": "samsung Headphones",
+      "price": 3500,
+      "desc": "samsung Headphones",
+      "image": "product_images/product05.png",
+      "keywords": "samsung Headphones electronics gadgets"
+    },
+    {
+      "id": 74,
+      "cat": 1,
+      "brand": 1,
+      "title": "HP i5 laptop",
+      "price": 5500,
+      "desc": "HP i5 laptop",
+      "image": "product_images/product01.png",
+      "keywords": "HP i5 laptop electronics"
+    },
+    {
+      "id": 75,
+      "cat": 1,
+      "brand": 1,
+      "title": "HP i7 laptop 8gb ram",
+      "price": 5500,
+      "desc": "HP i7 laptop 8gb ram",
+      "image": "product_images/product03.png",
+      "keywords": "HP i7 laptop 8gb ram electronics"
+    },
+    {
+      "id": 76,
+      "cat": 1,
+      "brand": 5,
+      "title": "sony note 6gb ram",
+      "price": 4500,
+      "desc": "sony note 6gb ram",
+      "image": "product_images/product04.png",
+      "keywords": "sony note 6gb ram mobile electronics"
+    },
+    {
+      "id": 77,
+      "cat": 1,
+      "brand": 4,
+      "title": "MSV laptop 16gb ram NVIDEA Graphics",
+      "price": 5499,
+      "desc": "MSV laptop 16gb ram",
+      "image": "product_images/product06.png",
+      "keywords": "MSV laptop 16gb ram NVIDEA Graphics electronics"
+    },
+    {
+      "id": 78,
+      "cat": 1,
+      "brand": 5,
+      "title": "dell laptop 8gb ram intel integerated Graphics",
+      "price": 4579,
+      "desc": "dell laptop 8gb ram intel integerated Graphics",
+      "image": "product_images/product08.png",
+      "keywords": "dell laptop 8gb ram intel integerated Graphics electronics"
+    },
+    {
+      "id": 79,
+      "cat": 7,
+      "brand": 2,
+      "title": "camera with 3D pixels",
+      "price": 2569,
+      "desc": "camera with 3D pixels",
+      "image": "product_images/product09.png",
+      "keywords": "camera with 3D pixels camera electronics gadgets"
+    }
+  ]
+}
