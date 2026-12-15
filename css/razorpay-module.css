@@ -1,0 +1,357 @@
+/* Razorpay Payment Module Styles & 3D Coin Success / Failure Animations */
+
+.rzp-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 820px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+.rzp-modal-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e4e7ed;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 4;
+}
+.rzp-modal-head h3 { font-size: 18px; font-weight: 800; color: #15161d; margin: 0; }
+.rzp-modal-body { padding: 22px 24px; }
+
+.rzp-checkout-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+@media (max-width: 740px) {
+  .rzp-checkout-grid { grid-template-columns: 1fr; }
+}
+
+.rzp-field { margin-bottom: 12px; }
+.rzp-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.rzp-field input, .rzp-field textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.rzp-field input:focus, .rzp-field textarea:focus { border-color: #d10024; }
+
+.rzp-summary-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+}
+.rzp-summary-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+.rzp-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #475569;
+  padding: 5px 0;
+}
+.rzp-summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  padding-top: 10px;
+  margin-top: 6px;
+  border-top: 2px solid #cbd5e1;
+}
+
+.rzp-methods-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.rzp-method-pill {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rzp-alert {
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+.rzp-alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+.rzp-alert-error { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+.rzp-coupon-row {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.rzp-coupon-row input {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.rzp-btn-secondary {
+  background: #15161d;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rzp-btn-outline {
+  background: #fff;
+  color: #15161d;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rzp-btn-outline:hover { border-color: #15161d; }
+
+/* Full-screen Success & Failure Overlays */
+.rzp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 20, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+.rzp-overlay.open { display: flex; }
+
+.rzp-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.rzp-floating-coin {
+  position: absolute;
+  bottom: -40px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6b0, #f5b921 55%, #b87a00);
+  box-shadow: 0 0 14px rgba(245, 185, 33, 0.7);
+  animation: rzpFloatUp 3.2s ease-in forwards;
+  opacity: 0;
+}
+@keyframes rzpFloatUp {
+  0% { transform: translateY(0) rotateY(0deg) scale(0.7); opacity: 0; }
+  18% { opacity: 0.95; }
+  100% { transform: translateY(-92vh) rotateY(720deg) scale(0.4); opacity: 0; }
+}
+
+.rzp-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 12px #facc15;
+  animation: rzpBurst 1.3s ease-out forwards;
+}
+@keyframes rzpBurst {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+.rzp-result-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 20px;
+  max-width: 470px;
+  width: 100%;
+  padding: 32px 28px 26px;
+  text-align: center;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+}
+
+/* 3D Golden Coin Stage */
+.rzp-anim-stage {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 800px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.rzp-coin {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff7b2, #f5b921 52%, #9a6500 100%);
+  border: 5px solid #fde047;
+  box-shadow: 0 0 36px rgba(245, 185, 33, 0.85), inset 0 0 14px rgba(146, 64, 14, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: rzpCoinSpin 1.8s ease-in-out forwards;
+}
+.rzp-coin svg { width: 46px; height: 46px; fill: #78350f; }
+
+@keyframes rzpCoinSpin {
+  0% { transform: rotateY(0deg) scale(0.4); opacity: 0; }
+  25% { opacity: 1; transform: rotateY(360deg) scale(1.08); }
+  75% { opacity: 1; transform: rotateY(900deg) scale(1); }
+  100% { opacity: 0; transform: rotateY(1080deg) scale(0.6); }
+}
+
+.rzp-check-circle {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  box-shadow: 0 12px 32px rgba(22, 163, 74, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.2);
+  animation: rzpCheckPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 1.55s forwards;
+}
+.rzp-check-circle svg { width: 46px; height: 46px; stroke: #fff; stroke-width: 4; fill: none; }
+
+@keyframes rzpCheckPop {
+  to { opacity: 1; transform: scale(1); }
+}
+
+.rzp-cross-circle {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  box-shadow: 0 12px 32px rgba(220, 38, 38, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: rzpCrossPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.rzp-cross-circle svg { width: 42px; height: 42px; stroke: #fff; stroke-width: 4; fill: none; }
+@keyframes rzpCrossPop {
+  0% { transform: scale(0.2) rotate(-18deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.rzp-detail-list {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 16px 0;
+  text-align: left;
+  font-size: 12px;
+}
+.rzp-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.rzp-detail-row:last-child { border-bottom: none; }
+.rzp-detail-row span:first-child { color: #64748b; font-weight: 600; }
+.rzp-detail-row span:last-child { color: #0f172a; font-weight: 700; word-break: break-all; text-align: right; }
+
+.rzp-disclaimer {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 12px;
+}
+
+.rzp-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* Admin & Orders Tables */
+.rzp-table-wrap { overflow-x: auto; }
+.rzp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.rzp-table th, .rzp-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+.rzp-table th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.rzp-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.rzp-badge-SUCCESS, .rzp-badge-CONFIRMED { background: #dcfce7; color: #166534; }
+.rzp-badge-PENDING { background: #fef3c7; color: #92400e; }
+.rzp-badge-FAILED, .rzp-badge-CANCELLED { background: #fee2e2; color: #991b1b; }
+.rzp-badge-REFUNDED { background: #e0e7ff; color: #3730a3; }
+
+.nav-icon-btn {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-icon-btn:hover { background: rgba(255,255,255,0.16); }

@@ -1,0 +1,13 @@
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+
+# Local runtime store (contains test order records)
+data/payments-store.json
+
+# Dependencies & OS
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

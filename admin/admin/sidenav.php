@@ -95,6 +95,12 @@
                             <p>sales</p>
                         </a>
                     </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="payments.php">
+                            <i class="material-icons">payment</i>
+                            <p>Payments</p>
+                        </a>
+                    </li>
 
                     <li class="nav-item ">
                         <a class="nav-link" href="../../chat/login.php">
