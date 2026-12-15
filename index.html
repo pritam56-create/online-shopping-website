@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Shopping — Storefront</title>
+  <title>MyCart — Shop Electronics, Fashion &amp; Home Essentials</title>
+  <link rel="icon" type="image/svg+xml" href="img/mycart-favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -655,7 +656,7 @@
       <div>
         <span><i class="fa fa-phone"></i> +91 98765 43210</span>
         &nbsp;&nbsp;
-        <span><i class="fa fa-envelope-o"></i> support@onlineshop.example</span>
+        <span><i class="fa fa-envelope-o"></i> support@mycart.example</span>
       </div>
       <div class="topbar-right">
         <span><i class="fa fa-inr"></i> INR</span>
@@ -666,7 +667,9 @@
 
   <header class="header">
     <div class="container header-inner">
-      <a href="#top" class="brand" id="resetHome">OnlineShop<span class="dot">.</span></a>
+      <a href="#top" class="brand" id="resetHome" aria-label="MyCart Home">
+        <img src="img/mycart-logo.svg" alt="MyCart — Shop Smart" style="height:44px; width:auto;" />
+      </a>
       <form class="search-bar" id="searchForm">
         <select id="searchCat" aria-label="Category filter">
           <option value="0">All Categories</option>
@@ -695,7 +698,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-card">
-          <img src="img/banner1.jpg" alt="Online Shopping Banner" />
+          <img src="img/banner1.jpg" alt="MyCart Shopping Banner" />
           <div class="hero-overlay">
             <span class="hero-tag">New Season Collection</span>
             <h1>Shop Electronics, Fashion &amp; Home Essentials</h1>
@@ -771,8 +774,8 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>OnlineShop.</h4>
-          <p>A modern online shopping storefront featuring electronics, fashion, kids wear, furniture, and home appliances. Includes both a static Vercel-ready storefront and the original PHP/MySQL backend.</p>
+          <img src="img/mycart-logo.svg" alt="MyCart" style="height:38px; width:auto; margin-bottom:10px;" />
+          <p>MyCart is your one-stop online store for electronics, fashion, kids wear, furniture, and home appliances — with fast search, smart filters, and easy checkout.</p>
         </div>
         <div>
           <h4>Categories</h4>
@@ -787,7 +790,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">&copy; <span id="year"></span> OnlineShop. All rights reserved.</div>
+      <div class="footer-bottom">&copy; <span id="year"></span> MyCart. All rights reserved.</div>
     </div>
   </footer>
 

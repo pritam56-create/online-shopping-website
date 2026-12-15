@@ -217,7 +217,7 @@
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(21);
     doc.setFont(undefined, 'bold');
-    doc.text('OnlineShop.', 14, 19);
+    doc.text('MyCart', 14, 19);
     doc.setFontSize(10);
     doc.setFont(undefined, 'normal');
     doc.text('ORDER INVOICE', 196, 19, { align: 'right' });
@@ -279,7 +279,7 @@
     y += 10;
     doc.setFontSize(9);
     doc.setTextColor(100, 116, 139);
-    doc.text('Status: CONFIRMED — Thank you for shopping with OnlineShop!', 14, y);
+    doc.text('Status: CONFIRMED — Thank you for shopping with MyCart!', 14, y);
     doc.save(`Invoice-${order.order_id}.pdf`);
   };
 
