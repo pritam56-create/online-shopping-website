@@ -8,8 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/font-awesome.min.css" />
-  <link rel="stylesheet" href="css/razorpay-module.css" />
-  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <link rel="stylesheet" href="css/payment.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <style>
     :root {
@@ -677,10 +676,7 @@
       </form>
       <div class="header-actions">
         <button class="nav-icon-btn" type="button" onclick="openOrdersModal()">
-          <i class="fa fa-box"></i><span>Orders</span>
-        </button>
-        <button class="nav-icon-btn" type="button" onclick="openAdminPaymentsModal()">
-          <i class="fa fa-credit-card"></i><span>Payments</span>
+          <i class="fa fa-list-alt"></i><span>Orders</span>
         </button>
         <button class="cart-btn" id="openCartBtn" type="button">
           <i class="fa fa-shopping-cart"></i>
@@ -823,66 +819,126 @@
     </div>
   </div>
 
-  <!-- Razorpay Checkout Modal -->
-  <div class="backdrop" id="rzpCheckoutBackdrop">
-    <div class="rzp-modal" role="dialog" aria-label="Razorpay Checkout">
-      <div class="rzp-modal-head">
-        <h3><i class="fa fa-lock" style="color:#d10024;"></i> Secure Checkout — Razorpay Test Mode</h3>
-        <button class="close-btn" type="button" onclick="closeRazorpayCheckoutModal()">&times;</button>
+  <!-- Simple Payment Checkout Modal (UPI / Net Banking / Card) -->
+  <div class="backdrop" id="payCheckoutBackdrop">
+    <div class="pay-modal" role="dialog" aria-label="Checkout">
+      <div class="pay-modal-head">
+        <h3><i class="fa fa-lock" style="color:#d10024;"></i> Checkout &amp; Payment</h3>
+        <button class="close-btn" type="button" onclick="closeCheckoutModal()">&times;</button>
       </div>
-      <div class="rzp-modal-body">
-        <div id="rzpConfigWarn" class="rzp-alert rzp-alert-warn" style="display:none;">
-          <strong>Razorpay Test Mode keys not configured yet:</strong> To run real sandbox transactions, set <code>RAZORPAY_KEY_ID</code> and <code>RAZORPAY_KEY_SECRET</code> in your <code>.env</code> file (locally with <code>node server.js</code>) or in Vercel Environment Variables. Payments are never faked or simulated.
-        </div>
-        <div id="rzpCheckoutError" class="rzp-alert rzp-alert-error" style="display:none;"></div>
+      <div class="pay-modal-body">
+        <div id="payError" class="pay-error"></div>
 
-        <form id="rzpCheckoutForm" onsubmit="startRazorpayPayment(event)">
-          <div class="rzp-checkout-grid">
+        <form id="payForm" onsubmit="submitSimplePayment(event)">
+          <div class="pay-grid">
             <div>
-              <h4 style="font-size:14px; font-weight:800; margin-bottom:12px;">Customer &amp; Delivery Details</h4>
-              <div class="rzp-field">
-                <label for="rzpCustName">Full Name</label>
-                <input id="rzpCustName" type="text" required placeholder="e.g. Pritam Gabani" />
+              <h4 style="font-size:14px; font-weight:800; margin-bottom:10px;">1. Delivery Details</h4>
+              <div class="pay-row-2">
+                <div class="pay-field">
+                  <label for="payCustName">Full Name</label>
+                  <input id="payCustName" type="text" required placeholder="Pritam Gabani" />
+                </div>
+                <div class="pay-field">
+                  <label for="payCustPhone">Mobile Number</label>
+                  <input id="payCustPhone" type="tel" required placeholder="+91 9876543210" />
+                </div>
               </div>
-              <div class="rzp-field">
-                <label for="rzpCustEmail">Email Address</label>
-                <input id="rzpCustEmail" type="email" required placeholder="name@example.com" />
+              <div class="pay-field">
+                <label for="payCustEmail">Email Address</label>
+                <input id="payCustEmail" type="email" required placeholder="name@example.com" />
               </div>
-              <div class="rzp-field">
-                <label for="rzpCustPhone">Mobile Number</label>
-                <input id="rzpCustPhone" type="tel" required placeholder="+91 9876543210" />
+              <div class="pay-field">
+                <label for="payCustAddress">Delivery Address</label>
+                <textarea id="payCustAddress" rows="2" required placeholder="House/Street, City, State, PIN Code"></textarea>
               </div>
-              <div class="rzp-field">
-                <label for="rzpCustAddress">Delivery Address</label>
-                <textarea id="rzpCustAddress" rows="3" required placeholder="Street, City, State, PIN Code"></textarea>
+
+              <h4 style="font-size:14px; font-weight:800; margin-top:16px;">2. Select Payment Method</h4>
+              <div class="pay-tabs">
+                <button class="pay-tab active" data-method="upi" type="button" onclick="selectPayMethod('upi')">
+                  <i class="fa fa-mobile"></i><span>UPI</span>
+                </button>
+                <button class="pay-tab" data-method="netbanking" type="button" onclick="selectPayMethod('netbanking')">
+                  <i class="fa fa-university"></i><span>Net Banking</span>
+                </button>
+                <button class="pay-tab" data-method="card" type="button" onclick="selectPayMethod('card')">
+                  <i class="fa fa-credit-card"></i><span>Card</span>
+                </button>
               </div>
-              <div class="rzp-methods-note">
-                <span class="rzp-method-pill">Credit Card</span>
-                <span class="rzp-method-pill">Debit Card</span>
-                <span class="rzp-method-pill">UPI</span>
-                <span class="rzp-method-pill">Net Banking</span>
-                <span class="rzp-method-pill">Wallets</span>
+
+              <!-- UPI Panel -->
+              <div class="pay-panel active" id="payPanel-upi">
+                <div class="pay-field">
+                  <label for="payUpiId">Enter UPI ID</label>
+                  <input id="payUpiId" type="text" placeholder="yourname@okaxis" />
+                  <div class="pay-upi-chips">
+                    <button class="pay-upi-chip" type="button" onclick="fillUpiSuffix('@okaxis')">@okaxis</button>
+                    <button class="pay-upi-chip" type="button" onclick="fillUpiSuffix('@okhdfcbank')">@okhdfcbank</button>
+                    <button class="pay-upi-chip" type="button" onclick="fillUpiSuffix('@ybl')">@ybl</button>
+                    <button class="pay-upi-chip" type="button" onclick="fillUpiSuffix('@paytm')">@paytm</button>
+                  </div>
+                </div>
               </div>
-              <p style="font-size:11px; color:#64748b;">Select your preferred payment method inside the official Razorpay Checkout window. Card details and UPI PINs never touch our server.</p>
+
+              <!-- Net Banking Panel -->
+              <div class="pay-panel" id="payPanel-netbanking">
+                <div class="pay-field">
+                  <label for="payBankSelect">Choose Your Bank</label>
+                  <select id="payBankSelect">
+                    <option value="">-- Select Bank --</option>
+                    <option value="State Bank of India">State Bank of India (SBI)</option>
+                    <option value="HDFC Bank">HDFC Bank</option>
+                    <option value="ICICI Bank">ICICI Bank</option>
+                    <option value="Axis Bank">Axis Bank</option>
+                    <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                    <option value="Punjab National Bank">Punjab National Bank (PNB)</option>
+                    <option value="Bank of Baroda">Bank of Baroda</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Card Panel -->
+              <div class="pay-panel" id="payPanel-card">
+                <div class="pay-field">
+                  <label for="payCardName">Name on Card</label>
+                  <input id="payCardName" type="text" placeholder="Full name as on card" />
+                </div>
+                <div class="pay-field">
+                  <label for="payCardNum">Card Number</label>
+                  <input id="payCardNum" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19" />
+                </div>
+                <div class="pay-row-2">
+                  <div class="pay-field">
+                    <label for="payCardExp">Expiry (MM/YY)</label>
+                    <input id="payCardExp" type="text" inputmode="numeric" placeholder="12/28" maxlength="5" />
+                  </div>
+                  <div class="pay-field">
+                    <label for="payCardCvv">CVV</label>
+                    <input id="payCardCvv" type="password" inputmode="numeric" placeholder="123" maxlength="4" />
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div>
-              <div class="rzp-summary-card">
+              <div class="pay-summary-card">
                 <h4 style="font-size:14px; font-weight:800; margin-bottom:10px;">Order Summary</h4>
-                <div id="rzpSummaryItems"></div>
-                <div class="rzp-coupon-row">
-                  <input id="rzpCouponInput" type="text" placeholder="Coupon (SAVE10 / WELCOME200)" />
-                  <button class="rzp-btn-secondary" id="rzpApplyCoupon" type="button">Apply</button>
+                <div id="paySummaryItems"></div>
+                <div class="pay-coupon-row">
+                  <input id="payCouponInput" type="text" placeholder="Coupon (SAVE10 / WELCOME200)" />
+                  <button class="pay-btn-dark" id="payApplyCoupon" type="button">Apply</button>
                 </div>
-                <div class="rzp-summary-row"><span>Subtotal</span><span id="rzpSub">₹0.00</span></div>
-                <div class="rzp-summary-row"><span>Discount</span><span id="rzpDisc" style="color:#16a34a;">₹0.00</span></div>
-                <div class="rzp-summary-row"><span>Tax (GST 5%)</span><span id="rzpTax">₹0.00</span></div>
-                <div class="rzp-summary-row"><span>Delivery Charges</span><span id="rzpDel">₹0.00</span></div>
-                <div class="rzp-summary-total"><span>Total Payable</span><span id="rzpTotal">₹0.00</span></div>
+                <div class="pay-summary-row"><span>Subtotal</span><span id="paySub">₹0.00</span></div>
+                <div class="pay-summary-row"><span>Discount</span><span id="payDisc" style="color:#16a34a;">₹0.00</span></div>
+                <div class="pay-summary-row"><span>Tax (GST 5%)</span><span id="payTax">₹0.00</span></div>
+                <div class="pay-summary-row"><span>Delivery</span><span id="payDel">₹0.00</span></div>
+                <div class="pay-summary-total"><span>Total Payable</span><span id="payTotal">₹0.00</span></div>
 
-                <button class="btn-primary" id="rzpPayBtn" style="width:100%; justify-content:center; margin-top:16px;" type="submit">
-                  <i class="fa fa-lock"></i> Pay Now
+                <button class="btn-primary" id="paySubmitBtn" style="width:100%; justify-content:center; margin-top:16px;" type="submit">
+                  <i class="fa fa-lock"></i> Confirm &amp; Pay
                 </button>
+                <p style="font-size:10px; color:#64748b; text-align:center; margin-top:8px;">
+                  Demo checkout — raw card numbers and CVVs are never saved.
+                </p>
               </div>
             </div>
           </div>
@@ -891,80 +947,29 @@
     </div>
   </div>
 
-  <!-- Payment Success 3D Golden Coin Animation Overlay -->
-  <div class="rzp-overlay" id="rzpSuccessOverlay" role="dialog" aria-label="Payment Successful">
-    <div class="rzp-particles" id="rzpParticles"></div>
-    <div class="rzp-result-card">
-      <div class="rzp-anim-stage" id="rzpSuccessStage">
-        <div class="rzp-coin" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M14.5 2L6 13h5l-1.5 9L18 11h-5l1.5-9z"/></svg>
-        </div>
-        <div class="rzp-check-circle" aria-hidden="true">
-          <svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-18" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-      <h2 style="font-size:24px; font-weight:800; color:#15803d; margin-bottom:6px;">Payment Successful!</h2>
-      <p style="font-size:13px; color:#475569;">Your payment has been received successfully.</p>
-      <div class="rzp-detail-list" id="rzpSuccessDetails"></div>
-      <div class="rzp-actions">
-        <button class="btn-primary" id="rzpViewOrderBtn" type="button">View Order</button>
-        <button class="rzp-btn-outline" id="rzpDownloadInvBtn" type="button"><i class="fa fa-download"></i> Download Invoice</button>
-      </div>
-      <p class="rzp-disclaimer">Custom celebration animation inspired by Razorpay (not an official Razorpay animation).</p>
-    </div>
-  </div>
-
-  <!-- Payment Failure / Cancelled Animation Overlay -->
-  <div class="rzp-overlay" id="rzpFailOverlay" role="dialog" aria-label="Payment Failed">
-    <div class="rzp-result-card">
-      <div class="rzp-anim-stage">
-        <div class="rzp-cross-circle" aria-hidden="true">
-          <svg viewBox="0 0 52 52"><path d="M16 16l20 20M36 16L16 36" stroke-linecap="round"/></svg>
-        </div>
-      </div>
-      <h2 id="rzpFailTitle" style="font-size:23px; font-weight:800; color:#b91c1c; margin-bottom:8px;">Payment Failed</h2>
-      <p id="rzpFailReason" style="font-size:13px; color:#475569; margin-bottom:20px;"></p>
-      <div class="rzp-actions">
-        <button class="btn-primary" id="rzpRetryBtn" type="button">Retry Payment</button>
-        <button class="rzp-btn-outline" id="rzpBackCartBtn" type="button">Return to Cart</button>
+  <!-- Simple Payment Confirmed Animation Overlay -->
+  <div class="pay-confirm-overlay" id="payConfirmOverlay" role="dialog" aria-label="Payment Confirmed">
+    <div class="pay-confirm-card">
+      <div class="pay-check-wrap" id="payCheckWrap"></div>
+      <h2 style="font-size:24px; font-weight:800; color:#15803d; margin-bottom:6px;">Payment Confirmed!</h2>
+      <p style="font-size:13px; color:#475569;">Thank you — your order has been placed successfully.</p>
+      <div class="pay-detail-list" id="payConfirmDetails"></div>
+      <div class="pay-actions">
+        <button class="btn-primary" id="payViewOrdersBtn" type="button">View Orders</button>
+        <button class="pay-btn-outline" id="payDownloadBtn" type="button"><i class="fa fa-download"></i> Invoice PDF</button>
+        <button class="pay-btn-outline" id="payDoneBtn" type="button">Continue Shopping</button>
       </div>
     </div>
   </div>
 
   <!-- My Orders Modal -->
-  <div class="backdrop" id="rzpOrdersBackdrop">
-    <div class="rzp-modal" role="dialog" aria-label="My Orders">
-      <div class="rzp-modal-head">
+  <div class="backdrop" id="payOrdersBackdrop">
+    <div class="pay-modal" role="dialog" aria-label="My Orders">
+      <div class="pay-modal-head">
         <h3>My Orders &amp; Invoices</h3>
-        <button class="close-btn" type="button" onclick="document.getElementById('rzpOrdersBackdrop').classList.remove('open')">&times;</button>
+        <button class="close-btn" type="button" onclick="document.getElementById('payOrdersBackdrop').classList.remove('open')">&times;</button>
       </div>
-      <div class="rzp-modal-body" id="rzpOrdersBody"></div>
-    </div>
-  </div>
-
-  <!-- Admin Payments Panel Modal -->
-  <div class="backdrop" id="rzpAdminBackdrop">
-    <div class="rzp-modal" style="max-width:980px;" role="dialog" aria-label="Admin Payments">
-      <div class="rzp-modal-head">
-        <h3>Admin — Payment Transactions</h3>
-        <button class="close-btn" type="button" onclick="document.getElementById('rzpAdminBackdrop').classList.remove('open')">&times;</button>
-      </div>
-      <div class="rzp-modal-body">
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; align-items:center;">
-          <select id="adminPayStatus" class="sort-select" onchange="loadAdminPayments()">
-            <option value="ALL">All Statuses</option>
-            <option value="SUCCESS">SUCCESS</option>
-            <option value="PENDING">PENDING</option>
-            <option value="FAILED">FAILED</option>
-            <option value="CANCELLED">CANCELLED</option>
-            <option value="REFUNDED">REFUNDED</option>
-          </select>
-          <input id="adminPayDate" type="date" class="sort-select" onchange="loadAdminPayments()" />
-          <button class="rzp-btn-secondary" type="button" onclick="document.getElementById('adminPayStatus').value='ALL'; document.getElementById('adminPayDate').value=''; loadAdminPayments();">Reset</button>
-          <span style="font-size:11px; color:#64748b; margin-left:auto;"><i class="fa fa-shield"></i> No card numbers, CVVs, or UPI PINs are stored.</span>
-        </div>
-        <div id="rzpAdminBody"></div>
-      </div>
+      <div class="pay-modal-body" id="payOrdersBody"></div>
     </div>
   </div>
 
@@ -1233,8 +1238,8 @@
     $('qvBackdrop').addEventListener('click', (e) => { if (e.target === $('qvBackdrop')) closeQv(); });
 
     $('checkoutBtn').addEventListener('click', () => {
-      if (window.openRazorpayCheckoutModal) {
-        window.openRazorpayCheckoutModal();
+      if (window.openCheckoutModal) {
+        window.openCheckoutModal();
       }
     });
     $('doneCheckoutBtn').addEventListener('click', () => $('checkoutBackdrop').classList.remove('open'));
@@ -1250,6 +1255,6 @@
       console.error(err);
     });
   </script>
-  <script src="js/razorpay-module.js"></script>
+  <script src="js/payment.js"></script>
 </body>
 </html>

@@ -22,29 +22,9 @@ const MIME = {
   '.eot': 'application/vnd.ms-fontobject',
 };
 
-const apiRoutes = {
-  '/api/razorpay/summary': require('./api/razorpay/summary'),
-  '/api/razorpay/create-order': require('./api/razorpay/create-order'),
-  '/api/razorpay/verify-payment': require('./api/razorpay/verify-payment'),
-  '/api/razorpay/record-attempt': require('./api/razorpay/record-attempt'),
-  '/api/razorpay/webhook': require('./api/razorpay/webhook'),
-  '/api/razorpay/payments': require('./api/razorpay/payments'),
-};
-
-const server = http.createServer(async (req, res) => {
+const server = http.createServer((req, res) => {
   const urlObj = new URL(req.url, `http://localhost:${PORT}`);
   const pathname = decodeURIComponent(urlObj.pathname);
-
-  if (apiRoutes[pathname]) {
-    try {
-      await apiRoutes[pathname](req, res);
-    } catch (err) {
-      res.statusCode = 500;
-      res.setHeader('Content-Type', 'application/json');
-      res.end(JSON.stringify({ error: err.message || 'Internal server error' }));
-    }
-    return;
-  }
 
   let filePath = path.join(ROOT, pathname === '/' ? 'index.html' : pathname);
   const resolved = path.resolve(filePath);
